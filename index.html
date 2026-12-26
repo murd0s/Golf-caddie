@@ -76,7 +76,7 @@ select{font:inherit;font-weight:600;padding:9px;border:2px solid var(--bord);bor
     <img src="logo-app.png" alt="Tour Caddie" style="width:100%;border-radius:8px;margin:2px 0 10px;display:block">
     <label class="s">Range ball boost (%)<input type="number" id="boost" step="0.5" style="width:80px;font:inherit;padding:6px;border:1px solid var(--ink);border-radius:4px;text-align:right"></label>
     <label class="s">Theme<select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <label class="s">Map imagery<select id="imagery"><option value="std">Standard (Esri)</option><option value="clarity">Clarity (Esri, can be sharper)</option><option value="mapbox">Mapbox satellite (needs a free token)</option></select></label>
+    <label class="s">Map imagery<select id="imagery"><option value="drawn">Drawn course map</option><option value="std">Standard (Esri)</option><option value="clarity">Clarity (Esri, can be sharper)</option><option value="mapbox">Mapbox satellite (needs a free token)</option></select></label>
     <label class="s">Mapbox token<input id="mbTok" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste public token (starts pk.)" style="min-width:0;flex:1"></label>
     <div class="row"><button id="mbTest">Test Mapbox</button></div>
     <div class="meta" id="mbMsg"></div>
@@ -115,7 +115,7 @@ const YD=1.09361, R=6371000, rad=d=>d*Math.PI/180;
 const map=L.map("map",{zoomControl:false,maxZoom:20,rotate:true,rotateControl:false,touchRotate:false,shiftKeyRotate:false,pitchDrag:false}).setView([53.2465,-2.5755],16);
 const IMG={std:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/",clarity:"https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/"};
 let baseLayer=null,mbLayer=null,mbErr=0,mbOk=0;
-if(S.imagery!=="std"&&S.imagery!=="clarity"&&S.imagery!=="mapbox")S.imagery="std";
+if(S.imagery!=="std"&&S.imagery!=="clarity"&&S.imagery!=="mapbox"&&S.imagery!=="drawn")S.imagery="std";
 const mbNote=t=>{const el=$("mbMsg");if(el)el.textContent=t};
 const BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 function setBase(){
@@ -893,6 +893,58 @@ $("layClub").onchange=e=>{S.layClub=e.target.value;save();update()};
 $("boost").onchange=e=>{S.boost=+e.target.value||0;save();update()};
 $("bagBtn").onclick=()=>{drawBag();$("play").style.display="none";$("bag").style.display="block"};
 $("back").onclick=()=>{$("bag").style.display="none";$("play").style.display="block";map.invalidateSize()};
+</script>
+<script>
+// Drawn course map: flat coloured shapes from OpenStreetMap instead of satellite tiles
+const drawn=L.layerGroup();
+let drawnKey="",drawnBusy=false,drawnTried=0;
+const STYLE=[["wood","#24512c"],["rough","#3f7d3a"],["fairway","#63ad4c"],["water","#3f8fd6"],["tee","#8fce6e"],["green","#a6e57f"],["bunker","#e8d59a"],["path","#cfc8b8"]];
+function paintDrawn(els){
+  drawn.clearLayers();
+  const items=[];
+  for(const w of els){
+    if(!w.geometry)continue;
+    const t=w.tags||{},g=t.golf;
+    const k=g==="rough"||g==="fairway"||g==="tee"||g==="green"||g==="bunker"?g:/water/.test(g||"")||t.natural==="water"?"water":g==="cartpath"||g==="path"?"path":t.natural==="wood"||t.landuse==="forest"?"wood":null;
+    if(k)items.push({i:STYLE.findIndex(x=>x[0]===k),k,p:w.geometry.filter(Boolean).map(q=>[q.lat,q.lon])});
+  }
+  items.sort((a,b)=>a.i-b.i);
+  const made=items.map(x=>{const c=STYLE[x.i][1];return (x.k==="path"?L.polyline(x.p,{color:c,weight:2,interactive:false}):L.polygon(x.p,{color:c,weight:1,fillColor:c,fillOpacity:1,interactive:false})).addTo(drawn)});
+  for(let i=made.length-1;i>=0;i--)made[i].bringToBack();
+}
+async function loadDrawn(){
+  if(S.imagery!=="drawn"||!fetchedAt||drawnBusy)return;
+  const key="drawn-"+fetchedAt.lat.toFixed(3)+","+fetchedAt.lng.toFixed(3);
+  if(key===drawnKey||Date.now()-drawnTried<30000)return;
+  try{const c=JSON.parse(localStorage.getItem(key));if(c){paintDrawn(c);drawnKey=key;return}}catch(e){}
+  drawnBusy=true;drawnTried=Date.now();
+  const a=`(around:1100,${fetchedAt.lat},${fetchedAt.lng});`;
+  const q=`[out:json][timeout:20];(way["golf"]${a}way["natural"="wood"]${a}way["natural"="water"]${a}way["landuse"="forest"]${a});out geom;`;
+  for(const url of OVERPASS){
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+    try{
+      const r=await fetch(url,{method:"POST",body:"data="+encodeURIComponent(q),signal:ac.signal});
+      const j=await r.json();
+      if(!r.ok||!j.elements.length)continue;
+      paintDrawn(j.elements);drawnKey=key;
+      try{localStorage.setItem(key,JSON.stringify(j.elements))}catch(e){}
+      break;
+    }catch(e){}finally{clearTimeout(tm)}
+  }
+  drawnBusy=false;
+}
+const satBase=setBase;
+setBase=function(){
+  satBase();
+  const on=S.imagery==="drawn";
+  map.getContainer().style.background=on?"#35682f":"";
+  if(on){
+    if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}
+    drawn.addTo(map);drawnKey="";drawnTried=0;loadDrawn();
+  }else map.removeLayer(drawn);
+};
+setBase();
+setInterval(loadDrawn,3000);
 </script>
 </body>
 </html>
