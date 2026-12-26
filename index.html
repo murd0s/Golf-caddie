@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tour Caddie">
+<meta name="apple-mobile-web-app-title" content="Ranged">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#253c2c">
-<title>Tour Caddie</title>
+<title>Ranged</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ select{font:inherit;font-weight:600;padding:9px;border:2px solid var(--bord);bor
   </div>
   <div id="bag">
     <div class="row" style="margin:0 0 8px"><button class="p" id="back">Done</button></div>
-    <img src="logo-app.png" alt="Tour Caddie" style="width:100%;border-radius:8px;margin:2px 0 10px;display:block">
+    <img src="logo-app.png" alt="Ranged" style="width:100%;border-radius:8px;margin:2px 0 10px;display:block">
     <label class="s">Range ball boost (%)<input type="number" id="boost" step="0.5" style="width:80px;font:inherit;padding:6px;border:1px solid var(--ink);border-radius:4px;text-align:right"></label>
     <label class="s">Theme<select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label class="s">Map imagery<select id="imagery"><option value="drawn">Drawn course map</option><option value="std">Standard (Esri)</option><option value="clarity">Clarity (Esri, can be sharper)</option><option value="mapbox">Mapbox satellite (needs a free token)</option></select></label>
@@ -853,8 +853,8 @@ async function offlineClear(){
 }
 $("offDl").onclick=offlineSave;
 $("offClr").onclick=offlineClear;
-const APP_VERSION="1.9 (14 Nov 2026)";
-$("ver").textContent="Tour Caddie v"+APP_VERSION;
+const APP_VERSION="2.0 (26 Dec 2026)";
+$("ver").textContent="Ranged v"+APP_VERSION;
 function fillLayClub(){const sel=$("layClub");sel.innerHTML=Object.keys(S.bag).filter(n=>n!=="Driver").map(n=>`<option>${n}</option>`).join("");sel.value=(S.layClub&&S.bag[S.layClub])?S.layClub:(S.bag.PW?"PW":sel.options[0]?sel.options[0].value:"")}
 function drawBag(){
   fillLayClub();
