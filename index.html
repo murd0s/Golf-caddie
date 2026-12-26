@@ -54,6 +54,14 @@ select{font:inherit;font-weight:600;padding:9px;border:2px solid var(--bord);bor
 .pin{background:var(--flag);border:2px solid #fff;border-radius:50%}
 .me{background:#1d6fe8;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #1d6fe8}
 </style>
+<style>
+:root{--lg-bg:#253c2c;--lg-a:#c29d57;--lg-hot:#fff;--lg-t:#f1efe4}
+:root[data-scheme="vale"]{--lg-bg:#731328;--lg-a:#fec40b;--lg-t:#fdefd6}
+:root[data-scheme="jungle"]{--lg-bg:#012b1d;--lg-a:#01b36c;--lg-hot:#feb192;--lg-t:#eef5ef}
+.lg-fly{animation:lgfly .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lgfly{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+@media (prefers-reduced-motion:reduce){.lg-fly{animation:none}}
+</style>
 </head>
 <body>
 <div id="map"></div>
@@ -73,7 +81,7 @@ select{font:inherit;font-weight:600;padding:9px;border:2px solid var(--bord);bor
   </div>
   <div id="bag">
     <div class="row" style="margin:0 0 8px"><button class="p" id="back">Done</button></div>
-    <img src="logo-app.png" alt="Ranged" style="width:100%;border-radius:8px;margin:2px 0 10px;display:block">
+    <svg class="lg" style="width:100%;margin:2px 0 10px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-label="Ranged"><rect width="840" height="240" rx="18" style="fill:var(--lg-bg)"/><path style="fill:var(--lg-a);opacity:.18" d="M560 240L700 0h46L606 240zM640 240L780 0h26L666 240z"/><g class="lg-fly"><path style="fill:var(--lg-a)" d="M30.0,214.0 L45.1,201.1 L60.5,188.6 L76.0,176.7 L91.7,165.2 L107.5,154.2 L123.6,143.7 L139.8,133.6 L156.2,124.0 L172.7,114.9 L189.5,106.3 L206.4,98.1 L223.4,90.4 L240.7,83.2 L258.1,76.4 L275.6,70.1 L293.4,64.3 L311.2,58.9 L329.3,54.0 L347.5,49.5 L365.9,45.6 L384.4,42.1 L403.1,39.0 L422.0,36.4 L441.0,34.3 L460.2,32.6 L479.6,31.4 L499.1,30.7 L518.7,30.4 L538.6,30.6 L558.6,31.2 L578.7,32.3 L599.0,33.9 L619.5,35.9 L640.2,38.3 L661.0,41.3 L682.0,44.6 L703.1,48.5 L724.4,52.8 L745.9,57.5 L767.6,62.7 L772.4,41.3 L750.3,36.7 L728.3,32.7 L706.5,29.0 L684.8,25.9 L663.4,23.2 L642.1,20.9 L621.1,19.1 L600.2,17.8 L579.5,16.9 L558.9,16.5 L538.6,16.6 L518.5,17.1 L498.5,18.0 L478.7,19.4 L459.2,21.3 L439.8,23.6 L420.6,26.4 L401.6,29.6 L382.7,33.3 L364.1,37.4 L345.7,42.0 L327.4,47.0 L309.3,52.5 L291.4,58.5 L273.7,64.8 L256.2,71.7 L238.9,79.0 L221.8,86.7 L204.8,94.9 L188.0,103.5 L171.4,112.5 L155.0,122.0 L138.8,132.0 L122.7,142.4 L106.8,153.2 L91.1,164.5 L75.6,176.2 L60.2,188.4 L45.0,201.0 L30.0,214.0Z"/><circle cx="770" cy="52" r="16.5" style="fill:var(--lg-hot)"/></g><g style="fill:var(--lg-t)" transform="translate(96 196) scale(0.0725 -0.0725)"><path transform="translate(0 0)" d="M-7 0H409L486 466H679L825 0H1249L1068 555C1228 641 1335 785 1366 970C1418 1289 1228 1490 873 1490H240ZM540 788 600 1152H786C911 1152 978 1079 960 970C942 861 850 788 725 788Z"/><path transform="translate(1333 0)" d="M-87 0H381L495 245H993L1023 0H1478L1220 1490H660ZM644 565 650 578C734 758 813 932 891 1113C909 932 930 758 952 578L954 565Z"/><path transform="translate(2868 0)" d="M-7 0H409L499 544C509 604 528 721 546 855C595 726 642 611 673 544L921 0H1345L1592 1490H1176L1085 944C1074 873 1055 751 1038 630C998 738 955 849 930 905L664 1490H240Z"/><path transform="translate(4351 0)" d="M702 -24C1105 -24 1411 216 1474 604L1511 832H835L786 535H1055C1025 421 909 336 736 336C566 336 482 426 482 601C482 851 606 1154 906 1154C1039 1154 1098 1087 1100 976H1524C1552 1312 1264 1514 908 1514C401 1514 66 1100 66 597C66 213 305 -24 702 -24Z"/><path transform="translate(5838 0)" d="M-7 0H1147L1205 352H467L504 574H1185L1241 914H560L597 1138H1335L1393 1490H240Z"/><path transform="translate(7097 0)" d="M655 0C1114 0 1377 292 1452 744C1527 1197 1252 1490 792 1490H240L-7 0ZM466 344 599 1146H733C984 1146 1077 1017 1032 744C987 473 855 344 612 344Z"/></g><path style="fill:var(--lg-a)" d="M92 214h470l-6 12H85zM576 214h60l-6 12h-61zM646 214h26l-6 12h-27z"/></svg>
     <label class="s">Range ball boost (%)<input type="number" id="boost" step="0.5" style="width:80px;font:inherit;padding:6px;border:1px solid var(--ink);border-radius:4px;text-align:right"></label>
     <label class="s">Theme<select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <label class="s">Map imagery<select id="imagery"><option value="drawn">Drawn course map</option><option value="std">Standard (Esri)</option><option value="clarity">Clarity (Esri, can be sharper)</option><option value="mapbox">Mapbox satellite (needs a free token)</option></select></label>
@@ -853,7 +861,7 @@ async function offlineClear(){
 }
 $("offDl").onclick=offlineSave;
 $("offClr").onclick=offlineClear;
-const APP_VERSION="2.0 (26 Dec 2026)";
+const APP_VERSION="2.1 (26 Dec 2026)";
 $("ver").textContent="Ranged v"+APP_VERSION;
 function fillLayClub(){const sel=$("layClub");sel.innerHTML=Object.keys(S.bag).filter(n=>n!=="Driver").map(n=>`<option>${n}</option>`).join("");sel.value=(S.layClub&&S.bag[S.layClub])?S.layClub:(S.bag.PW?"PW":sel.options[0]?sel.options[0].value:"")}
 function drawBag(){
